@@ -21,12 +21,19 @@ describe('abort-handling', function () {
   // not aborting properly. for the resolver and block broker tests this timeout
   // is the only check that the signal reached the stub: when getAbortablePromise
   // gives up after 5s, errorToResponse still throws the aborted signal's reason,
-  // so `rejectedWith('aborted')` passes. keep it well below 5s. it isn't tighter
-  // because under coverage (test:chrome) Chromium stalls the main thread for
-  // several hundred ms early in the run, and that stall can land in any test or
-  // hook here.
-  this.timeout(3000)
+  // so `rejectedWith('aborted')` passes. keep it well below 5s.
+  this.timeout(500)
   const sandbox = Sinon.createSandbox()
+
+  // under coverage (test:chrome) Chromium stalls the main thread for several
+  // hundred ms shortly after the test bundle loads. this suite runs first, so
+  // without this wait the stall lands in one of its tests or hooks and blows
+  // the 500ms timeout. waiting here lets it happen inside a hook that has its
+  // own timeout
+  before(async function () {
+    this.timeout(10_000)
+    await new Promise(resolve => setTimeout(resolve, 500))
+  })
   /**
    * dag-pb CID created by running `npx kubo add --cid-version 1 -r dist` in the
    * `verified-fetch` package folder
