@@ -17,7 +17,12 @@ import type { IPNSResolver, IPNSResolveResult } from '@helia/ipns'
 import type { StubbedInstance } from 'sinon-ts'
 
 describe('abort-handling', function () {
-  this.timeout(500) // these tests should all fail extremely quickly. if they don't, they're not aborting properly, or they're being ran on an extremely slow machine.
+  // these tests should all fail extremely quickly. if they don't, they're not
+  // aborting properly. the stubbed resolvers only give up after 5s, so keep
+  // this timeout well below that. it isn't tighter because Chromium stalls the
+  // main thread for several hundred ms shortly after loading the test bundle
+  // (longer under coverage), and that stall can land in any test or hook here
+  this.timeout(3000)
   const sandbox = Sinon.createSandbox()
   /**
    * dag-pb CID created by running `npx kubo add --cid-version 1 -r dist` in the
