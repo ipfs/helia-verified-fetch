@@ -17,14 +17,14 @@ import type { IPNSResolver, IPNSResolveResult } from '@helia/ipns'
 import type { StubbedInstance } from 'sinon-ts'
 
 describe('abort-handling', function () {
-  // these tests should all fail extremely quickly. if they don't, they're not
-  // aborting properly. for the resolver and block broker tests this timeout is
-  // the only check that the signal reached the stub: when getAbortablePromise
-  // gives up after 5s, errorToResponse still throws the aborted signal's
-  // reason, so `rejectedWith('aborted')` passes. keep it well below 5s. it
-  // isn't tighter because under coverage (test:chrome) Chromium stalls the main
-  // thread for several hundred ms early in the run, and that stall can land in
-  // any test or hook here.
+  // these requests should all reject extremely quickly. if they don't, they're
+  // not aborting properly. for the resolver and block broker tests this timeout
+  // is the only check that the signal reached the stub: when getAbortablePromise
+  // gives up after 5s, errorToResponse still throws the aborted signal's reason,
+  // so `rejectedWith('aborted')` passes. keep it well below 5s. it isn't tighter
+  // because under coverage (test:chrome) Chromium stalls the main thread for
+  // several hundred ms early in the run, and that stall can land in any test or
+  // hook here.
   this.timeout(3000)
   const sandbox = Sinon.createSandbox()
   /**
