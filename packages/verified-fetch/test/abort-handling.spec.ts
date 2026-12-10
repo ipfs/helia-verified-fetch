@@ -34,6 +34,7 @@ describe('abort-handling', function () {
     this.timeout(10_000)
     await new Promise(resolve => setTimeout(resolve, 500))
   })
+
   /**
    * dag-pb CID created by running `npx kubo add --cid-version 1 -r dist` in the
    * `verified-fetch` package folder
