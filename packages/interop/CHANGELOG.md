@@ -1,3 +1,13 @@
+## [@helia/verified-fetch-interop-v5.0.5](https://github.com/ipfs/helia-verified-fetch/compare/@helia/verified-fetch-interop-5.0.4...@helia/verified-fetch-interop-5.0.5) (2026-12-10)
+
+### Trivial Changes
+
+* use local router in tests ([#377](https://github.com/ipfs/helia-verified-fetch/issues/377)) ([8b71549](https://github.com/ipfs/helia-verified-fetch/commit/8b7154900c385eec3ce101f27087b9a0937d8e38))
+
+### Dependencies
+
+* bump cborg, @ipld/*, quick-lru, glob and @libp2p/webrtc ([#394](https://github.com/ipfs/helia-verified-fetch/issues/394)) ([371e371](https://github.com/ipfs/helia-verified-fetch/commit/371e3712b8ac2b4e5dbcd12ea215818af6b3f394))
+
 ## [@helia/verified-fetch-interop-v5.0.4](https://github.com/ipfs/helia-verified-fetch/compare/@helia/verified-fetch-interop-5.0.3...@helia/verified-fetch-interop-5.0.4) (2026-08-16)
 
 ### Dependencies
