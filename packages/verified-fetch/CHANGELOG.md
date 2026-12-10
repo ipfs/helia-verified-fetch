@@ -1,3 +1,13 @@
+## [@helia/verified-fetch-v8.1.3](https://github.com/ipfs/helia-verified-fetch/compare/@helia/verified-fetch-8.1.2...@helia/verified-fetch-8.1.3) (2026-12-10)
+
+### Trivial Changes
+
+* fix abort-handling timeouts on chrome ([#395](https://github.com/ipfs/helia-verified-fetch/issues/395)) ([2a3f0ea](https://github.com/ipfs/helia-verified-fetch/commit/2a3f0ea4cbdc7f14f5825f80786df412ecf4be59))
+
+### Dependencies
+
+* bump cborg, @ipld/*, quick-lru, glob and @libp2p/webrtc ([#394](https://github.com/ipfs/helia-verified-fetch/issues/394)) ([371e371](https://github.com/ipfs/helia-verified-fetch/commit/371e3712b8ac2b4e5dbcd12ea215818af6b3f394))
+
 ## [@helia/verified-fetch-v8.1.2](https://github.com/ipfs/helia-verified-fetch/compare/@helia/verified-fetch-8.1.1...@helia/verified-fetch-8.1.2) (2026-09-22)
 
 ### Bug Fixes
