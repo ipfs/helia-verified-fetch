@@ -29,7 +29,7 @@ describe('abort-handling', function () {
   // hundred ms shortly after the test bundle loads. this suite runs first, so
   // without this wait the stall lands in one of its tests or hooks and blows
   // the 500ms timeout. waiting here lets it happen inside a hook that has its
-  // own timeout
+  // own timeout.
   before(async function () {
     this.timeout(10_000)
     await new Promise(resolve => setTimeout(resolve, 500))
