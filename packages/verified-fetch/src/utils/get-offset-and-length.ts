@@ -34,9 +34,7 @@ export function rangeToOffsetAndLength (size: bigint | number, start?: number | 
   if (end != null) {
     end = BigInt(end)
 
-    const abs = end > 0n ? end : -end
-
-    if (abs >= size) {
+    if (end >= size || -end > size) {
       throw new InvalidRangeError('Range end cannot be larger than total bytes')
     }
 
