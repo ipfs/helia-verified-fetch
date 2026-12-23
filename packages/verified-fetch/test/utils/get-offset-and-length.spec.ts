@@ -87,4 +87,11 @@ describe('get-offset-and-length (range)', () => {
       length: 5
     })
   })
+
+  it('should return full file for suffix equal to file size', () => {
+    expect(rangeToOffsetAndLength(10n, undefined, -10)).to.deep.equal({
+      offset: 0,
+      length: 10
+    })
+  })
 })
